@@ -1,6 +1,6 @@
 // node test.mjs
 import assert from "node:assert/strict";
-import { fieldOf, idOf, inUS, keep, placeOf, plain } from "./update.mjs";
+import { fieldOf, idOf, inUS, keep, placeOf, plain, stillGood } from "./update.mjs";
 
 const job = (title, where = "New York, NY", posted = "2026-11-02T00:00:00Z", more = {}) => ({ title, where, posted, ...more });
 for (const t of ["Marketing Intern, Summer 2027", "2027 Summer Analyst, Investment Banking", "Legal Intern", "Engineering Co-op (Spring 2027)", "Internal Communications Intern"]) assert.ok(keep(job(t)), `kept: ${t}`);
@@ -28,4 +28,5 @@ assert.equal(fieldOf("Maryland Internship", "Common Cause"), "Policy, legal and 
 assert.equal(plain("https://x.com/careers?gh_jid=12&utm_source=a&gh_src=b"), "https://x.com/careers?gh_jid=12");
 assert.equal(idOf("https://x.com/1"), idOf("https://x.com/1"));
 assert.notEqual(idOf("https://x.com/1"), idOf("https://x.com/2"));
+assert.ok(stillGood({ checked: "2026-12-27" }, Date.parse("2027-01-02")) && !stillGood({ checked: "2026-12-27" }, Date.parse("2027-01-05")) && !stillGood({}));
 console.log("all good");

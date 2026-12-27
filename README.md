@@ -2,7 +2,7 @@
 
 Marketing, finance, sales, policy, HR, design, operations, data, science and engineering internships in the US, for summer 2027 and the rest of the 2027 school year. Not only software.
 
-Every line comes from the company's own job page and is checked every morning. When a posting closes, it drops off the list.
+Every line comes from the company's own job page. The boards are read every morning, and when a posting closes it drops off the list. If a company's site doesn't answer, its lines stay for up to a week, then go.
 
 <!-- top -->
 **819 internships at 110 companies.** Updated December 27, 2026.

@@ -190,6 +190,7 @@ export function plain(link) {
   for (const k of [...u.searchParams.keys()]) if (/^(utm_|gh_src|lever-source|source|src|ref)/i.test(k)) u.searchParams.delete(k);
   return u.href;
 }
+export const stillGood = (j, now = NOW) => !!j.checked && now - Date.parse(j.checked) <= 7 * 864e5;
 export const idOf = (url) => createHash("sha1").update(url).digest("hex").slice(0, 10);
 
 async function main() {
@@ -203,15 +204,16 @@ async function main() {
     Object.entries(Object.groupBy(boards, (b) => b.ats)).map(async ([ats, list]) => {
       for (const b of list) {
         const rows = await read[ats](b);
-        // A board that didn't answer today keeps what it had yesterday.
+        // A board that didn't answer keeps what it had, for a week at most: after
+        // that nobody knows if those postings are still up.
         if (!rows) {
           down++;
-          jobs.push(...before.jobs.filter((j) => j.board === `${ats}:${b.slug}`));
+          jobs.push(...before.jobs.filter((j) => j.board === `${ats}:${b.slug}` && stillGood(j)));
         } else
           for (const j of rows.filter(keep)) {
             const url = plain(j.url);
             const known = before.jobs.find((x) => x.url === url);
-            jobs.push({ id: idOf(url), company: b.name, title: tidy(j.title), field: fieldOf(j.title, b.name), where: placeOf(j.where), posted: (known?.posted ?? j.posted ?? NOW.toISOString()).slice(0, 10), url, board: `${ats}:${b.slug}` });
+            jobs.push({ id: idOf(url), company: b.name, title: tidy(j.title), field: fieldOf(j.title, b.name), where: placeOf(j.where), posted: (known?.posted ?? j.posted ?? NOW.toISOString()).slice(0, 10), url, board: `${ats}:${b.slug}`, checked: NOW.toISOString().slice(0, 10) });
           }
         await wait(PACE[ats]);
       }
